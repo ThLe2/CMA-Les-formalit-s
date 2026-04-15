@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM – Bienvenue dans les Formalités 2026 · CMA Hauts-de-France</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f2f6;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+ 
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a2a4a 0%, #2d5082 60%, #3a6fc8 100%);
+    color: white;
+    padding: 36px 24px 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 18px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 1.85rem; font-weight: 900; line-height: 1.25; }
+  header .sub { margin-top: 8px; font-size: 0.93rem; opacity: 0.88; }
+  header .doc-ref {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.65);
+    border-bottom: 1px dashed rgba(255,255,255,0.4);
+  }
+ 
+  /* GLOBAL SCORE */
+  .gs-wrap { max-width: 900px; margin: 24px auto 0; padding: 0 16px; }
+  .gs-box {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+  }
+  .gs-label { font-weight: 700; color: #666; font-size: 0.88rem; white-space: nowrap; }
+  .gs-num   { font-size: 2.5rem; font-weight: 900; color: #2d5082; line-height: 1; }
+  .gs-tot   { color: #bbb; font-size: 1rem; font-weight: 600; }
+  .gs-bar-w { flex: 1; min-width: 100px; }
+  .gs-bar-bg   { background: #e8ecf4; border-radius: 20px; height: 10px; overflow: hidden; }
+  .gs-bar-fill { height:100%; background: linear-gradient(90deg,#1a2a4a,#3a6fc8); border-radius:20px; transition:width .5s; width:0%; }
+  .gs-pct { font-size:.82rem; color:#999; margin-top:4px; font-weight:600; }
+  .reset-btn {
+    margin-left: auto;
+    padding: 9px 22px;
+    background: #2d5082;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .reset-btn:hover { background: #1a2a4a; transform: scale(1.04); }
+ 
+  /* NAV */
+  #tabs-nav {
+    max-width: 900px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 7px 13px;
+    border: 2px solid #d1dae8;
+    border-radius: 30px;
+    background: white;
+    font-size: .79rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #4a6080;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: #2d5082; color: #2d5082; }
+  .tab-btn.active { background: #2d5082; color: white; border-color: #2d5082; }
+ 
+  /* MAIN */
+  main { max-width: 900px; margin: 24px auto 70px; padding: 0 16px; }
+ 
+  .section { display: none; }
+  .section.active { display: block; }
+ 
+  .sec-head { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .sec-pill {
+    background: #2d5082; color: white;
+    border-radius: 20px; padding: 5px 16px;
+    font-size: .77rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .5px;
+    white-space: nowrap;
+  }
+  .sec-title { font-size: 1.08rem; font-weight: 900; color: #1a2a4a; }
+  .sec-score-bar {
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px; padding:10px 16px;
+    background:white; border-radius:10px;
+    box-shadow:0 1px 6px rgba(0,0,0,0.07);
+    font-size:.85rem; color:#666;
+  }
+  .sec-score-bar strong { color:#2d5082; font-size:1.1rem; }
+  .sec-divider { height:2px; background:linear-gradient(90deg,#2d508233,transparent); border-radius:2px; margin-bottom:18px; }
+ 
+  /* CARD */
+  .q-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 24px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-left: 5px solid #d1dae8;
+    transition: border-left-color .3s, box-shadow .2s;
+  }
+  .q-card:hover      { box-shadow: 0 4px 18px rgba(0,0,0,0.11); }
+  .q-card.is-correct { border-left-color: #27ae60; }
+  .q-card.is-wrong   { border-left-color: #e74c3c; }
+ 
+  .q-badge {
+    display:inline-block;
+    background:#e8ecf4; color:#2d5082;
+    font-size:.7rem; font-weight:800;
+    padding:2px 10px; border-radius:20px;
+    margin-bottom:9px;
+    text-transform:uppercase; letter-spacing:.5px;
+  }
+  .q-text { font-size:.98rem; font-weight:700; color:#1a1a2e; line-height:1.55; margin-bottom:16px; }
+ 
+  .options { display:flex; flex-direction:column; gap:8px; }
+  .opt-btn {
+    display:flex; align-items:flex-start; gap:11px;
+    padding:10px 14px;
+    border:2px solid #e8eaed; border-radius:10px;
+    background:#fafbfc; cursor:pointer;
+    font-size:.91rem; text-align:left; line-height:1.45;
+    color:#2d2d2d; transition:border-color .15s,background .15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color:#2d5082; background:#e8ecf4; }
+  .opt-btn:disabled { cursor:default; }
+  .opt-letter {
+    min-width:25px; height:25px; border-radius:50%;
+    background:#efefef; color:#555;
+    font-weight:800; font-size:.76rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; transition:background .2s,color .2s;
+  }
+  .opt-btn.sel-correct             { border-color:#27ae60; background:#eafaf1; color:#1e8449; font-weight:700; }
+  .opt-btn.sel-correct .opt-letter { background:#27ae60; color:white; }
+  .opt-btn.sel-wrong               { border-color:#e74c3c; background:#fdedec; color:#c0392b; font-weight:700; }
+  .opt-btn.sel-wrong   .opt-letter { background:#e74c3c; color:white; }
+  .opt-btn.show-correct             { border-color:#27ae60; background:#eafaf1; color:#1e8449; font-weight:700; }
+  .opt-btn.show-correct .opt-letter { background:#27ae60; color:white; }
+ 
+  .feedback { display:none; margin-top:12px; padding:10px 14px; border-radius:9px; font-size:.87rem; line-height:1.55; }
+  .feedback.show       { display:block; }
+  .feedback.fb-correct { background:#eafaf1; color:#1e8449; border-left:4px solid #27ae60; }
+  .feedback.fb-wrong   { background:#fdedec; color:#922b21; border-left:4px solid #e74c3c; }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="badge">CMA Hauts-de-France · Formalités 2026</div>
+  <h1>🏛️ QCM – Bienvenue dans les Formalités</h1>
+  <div class="sub">60 questions · 10 thèmes · Résultats instantanés</div>
+  <div class="doc-ref">Source : Bienvenue_dans_les_formalités_2026.pdf</div>
+</header>
+ 
+<div class="gs-wrap">
+  <div class="gs-box">
+    <div>
+      <div class="gs-label">Score global</div>
+      <div><span class="gs-num" id="gs-num">0</span><span class="gs-tot"> / 60</span></div>
+    </div>
+    <div class="gs-bar-w">
+      <div class="gs-bar-bg"><div class="gs-bar-fill" id="gs-bar"></div></div>
+      <div class="gs-pct" id="gs-pct">0 %</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">🔄 Recommencer</button>
+  </div>
+</div>
+ 
+<div id="tabs-nav">
+  <button class="tab-btn active" onclick="showTab('t1')">1 · CFE</button>
+  <button class="tab-btn" onclick="showTab('t2')">2 · Guichet Unique</button>
+  <button class="tab-btn" onclick="showTab('t3')">3 · RNE</button>
+  <button class="tab-btn" onclick="showTab('t4')">4 · Formes juridiques</button>
+  <button class="tab-btn" onclick="showTab('t5')">5 · SIREN / SIRET</button>
+  <button class="tab-btn" onclick="showTab('t6')">6 · Codes APE &amp; APRM</button>
+  <button class="tab-btn" onclick="showTab('t7')">7 · Titres artisan</button>
+  <button class="tab-btn" onclick="showTab('t8')">8 · Justificatifs</button>
+  <button class="tab-btn" onclick="showTab('t9')">9 · Carte ambulant &amp; DAP</button>
+  <button class="tab-btn" onclick="showTab('t10')">10 · RDV &amp; Procédures</button>
+</div>
+ 
+<main>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 1 – CFE -->
+<!-- ======================================================= -->
+<div id="t1" class="section active">
+  <div class="sec-head"><span class="sec-pill">Thème 1</span><span class="sec-title">Le Centre de Formalités des Entreprises (CFE)</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t1">0</strong> / 6 &nbsp;|&nbsp; <span id="sp-t1">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q1">
+    <span class="q-badge">Q1</span>
+    <div class="q-text">Qu'est-ce que le Centre de Formalités des Entreprises (CFE) ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q1',false)"><span class="opt-letter">A</span>Un organisme de financement dédié aux créateurs d'entreprise artisanale</button>
+      <button class="opt-btn" onclick="ans(this,'q1',true)"><span class="opt-letter">B</span>Un guichet administratif unique créé pour simplifier les démarches de création, modification ou cessation d'activité d'une entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q1',false)"><span class="opt-letter">C</span>Un registre national géré par l'INSEE pour centraliser les numéros SIREN</button>
+      <button class="opt-btn" onclick="ans(this,'q1',false)"><span class="opt-letter">D</span>Un service exclusivement réservé aux artisans pour leurs formalités d'immatriculation</button>
+    </div>
+    <div class="feedback" id="fb-q1"></div>
+  </div>
+ 
+  <div class="q-card" id="q2">
+    <span class="q-badge">Q2</span>
+    <div class="q-text">Avant quelle année fallait-il effectuer ses démarches dans plusieurs administrations différentes, avant la création du CFE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q2',false)"><span class="opt-letter">A</span>Avant 1970</button>
+      <button class="opt-btn" onclick="ans(this,'q2',true)"><span class="opt-letter">B</span>Avant 1981</button>
+      <button class="opt-btn" onclick="ans(this,'q2',false)"><span class="opt-letter">C</span>Avant 1995</button>
+      <button class="opt-btn" onclick="ans(this,'q2',false)"><span class="opt-letter">D</span>Avant 2000</button>
+    </div>
+    <div class="feedback" id="fb-q2"></div>
+  </div>
+ 
+  <div class="q-card" id="q3">
+    <span class="q-badge">Q3</span>
+    <div class="q-text">Quelle loi a prévu la dématérialisation et l'unification des formalités d'entreprise via un guichet unique à partir du 1er janvier 2023 ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q3',false)"><span class="opt-letter">A</span>La loi Macron (2015)</button>
+      <button class="opt-btn" onclick="ans(this,'q3',false)"><span class="opt-letter">B</span>La loi El Khomri (2016)</button>
+      <button class="opt-btn" onclick="ans(this,'q3',true)"><span class="opt-letter">C</span>La loi PACTE (n° 2019-486 du 22 mai 2019)</button>
+      <button class="opt-btn" onclick="ans(this,'q3',false)"><span class="opt-letter">D</span>La loi Avenir Professionnel (2018)</button>
+    </div>
+    <div class="feedback" id="fb-q3"></div>
+  </div>
+ 
+  <div class="q-card" id="q4">
+    <span class="q-badge">Q4</span>
+    <div class="q-text">Combien de réseaux de CFE ont été remplacés par le guichet unique en 2023 ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q4',false)"><span class="opt-letter">A</span>3 réseaux</button>
+      <button class="opt-btn" onclick="ans(this,'q4',false)"><span class="opt-letter">B</span>4 réseaux</button>
+      <button class="opt-btn" onclick="ans(this,'q4',true)"><span class="opt-letter">C</span>6 réseaux</button>
+      <button class="opt-btn" onclick="ans(this,'q4',false)"><span class="opt-letter">D</span>8 réseaux</button>
+    </div>
+    <div class="feedback" id="fb-q4"></div>
+  </div>
+ 
+  <div class="q-card" id="q5">
+    <span class="q-badge">Q5</span>
+    <div class="q-text">Parmi ces réseaux, lequel NE faisait PAS partie des 6 CFE remplacés par le guichet unique ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q5',false)"><span class="opt-letter">A</span>Les chambres de commerce et d'industrie (CCI)</button>
+      <button class="opt-btn" onclick="ans(this,'q5',false)"><span class="opt-letter">B</span>Les chambres de métiers et de l'artisanat (CMA)</button>
+      <button class="opt-btn" onclick="ans(this,'q5',true)"><span class="opt-letter">C</span>Les chambres des notaires</button>
+      <button class="opt-btn" onclick="ans(this,'q5',false)"><span class="opt-letter">D</span>Les greffiers des tribunaux de commerce</button>
+    </div>
+    <div class="feedback" id="fb-q5"></div>
+  </div>
+ 
+  <div class="q-card" id="q6">
+    <span class="q-badge">Q6</span>
+    <div class="q-text">Quelles opérations le CFE permet-il de réaliser dans le cadre de la vie d'une entreprise ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q6',false)"><span class="opt-letter">A</span>Uniquement la création d'entreprise (immatriculation)</button>
+      <button class="opt-btn" onclick="ans(this,'q6',false)"><span class="opt-letter">B</span>La création et la cessation, mais pas la modification</button>
+      <button class="opt-btn" onclick="ans(this,'q6',true)"><span class="opt-letter">C</span>La création (immatriculation), la modification et la cessation (radiation)</button>
+      <button class="opt-btn" onclick="ans(this,'q6',false)"><span class="opt-letter">D</span>Seulement les formalités fiscales auprès de la DGFIP</button>
+    </div>
+    <div class="feedback" id="fb-q6"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 2 – GUICHET UNIQUE -->
+<!-- ======================================================= -->
+<div id="t2" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 2</span><span class="sec-title">Le Guichet Unique (GU)</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t2">0</strong> / 7 &nbsp;|&nbsp; <span id="sp-t2">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q7">
+    <span class="q-badge">Q7</span>
+    <div class="q-text">Quelle est l'adresse officielle du guichet unique des formalités des entreprises ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q7',false)"><span class="opt-letter">A</span>inpi.fr</button>
+      <button class="opt-btn" onclick="ans(this,'q7',false)"><span class="opt-letter">B</span>service-public.fr</button>
+      <button class="opt-btn" onclick="ans(this,'q7',true)"><span class="opt-letter">C</span>formalites.entreprises.gouv.fr</button>
+      <button class="opt-btn" onclick="ans(this,'q7',false)"><span class="opt-letter">D</span>entreprises.gouv.fr</button>
+    </div>
+    <div class="feedback" id="fb-q7"></div>
+  </div>
+ 
+  <div class="q-card" id="q8">
+    <span class="q-badge">Q8</span>
+    <div class="q-text">Qui peut effectuer les formalités sur le guichet unique à la place du chef d'entreprise ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q8',false)"><span class="opt-letter">A</span>Uniquement un notaire ou un avocat</button>
+      <button class="opt-btn" onclick="ans(this,'q8',true)"><span class="opt-letter">B</span>Un délégataire (salarié autorisé) ou un mandataire (ex : la CMA) via un acte de délégation ou un contrat de mandat</button>
+      <button class="opt-btn" onclick="ans(this,'q8',false)"><span class="opt-letter">C</span>Uniquement le conjoint collaborateur</button>
+      <button class="opt-btn" onclick="ans(this,'q8',false)"><span class="opt-letter">D</span>N'importe qui, sans formalité particulière</button>
+    </div>
+    <div class="feedback" id="fb-q8"></div>
+  </div>
+ 
+  <div class="q-card" id="q9">
+    <span class="q-badge">Q9</span>
+    <div class="q-text">L'accès des agents CMA aux dossiers sur le guichet unique est limité à quel périmètre géographique ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q9',false)"><span class="opt-letter">A</span>Toute la France sans restriction</button>
+      <button class="opt-btn" onclick="ans(this,'q9',true)"><span class="opt-letter">B</span>Strictement les activités artisanales installées dans la région Hauts-de-France</button>
+      <button class="opt-btn" onclick="ans(this,'q9',false)"><span class="opt-letter">C</span>Les 5 départements des Hauts-de-France pour toutes activités confondues</button>
+      <button class="opt-btn" onclick="ans(this,'q9',false)"><span class="opt-letter">D</span>La région Hauts-de-France et les régions limitrophes</button>
+    </div>
+    <div class="feedback" id="fb-q9"></div>
+  </div>
+ 
+  <div class="q-card" id="q10">
+    <span class="q-badge">Q10</span>
+    <div class="q-text">Un client exerce une activité uniquement commerciale dans les Hauts-de-France. Vers quel organisme faut-il le réorienter ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q10',false)"><span class="opt-letter">A</span>La CMA (Chambre de Métiers et de l'Artisanat)</button>
+      <button class="opt-btn" onclick="ans(this,'q10',true)"><span class="opt-letter">B</span>La CCI (Chambre de Commerce et d'Industrie)</button>
+      <button class="opt-btn" onclick="ans(this,'q10',false)"><span class="opt-letter">C</span>L'URSSAF</button>
+      <button class="opt-btn" onclick="ans(this,'q10',false)"><span class="opt-letter">D</span>Le Greffe du Tribunal de Commerce</button>
+    </div>
+    <div class="feedback" id="fb-q10"></div>
+  </div>
+ 
+  <div class="q-card" id="q11">
+    <span class="q-badge">Q11</span>
+    <div class="q-text">Quelle information NE doit jamais être communiquée au client concernant l'avancement de son dossier ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q11',false)"><span class="opt-letter">A</span>L'état d'avancement du dossier si visible sur l'INPI</button>
+      <button class="opt-btn" onclick="ans(this,'q11',true)"><span class="opt-letter">B</span>Un délai de traitement</button>
+      <button class="opt-btn" onclick="ans(this,'q11',false)"><span class="opt-letter">C</span>La confirmation de bonne réception du dossier</button>
+      <button class="opt-btn" onclick="ans(this,'q11',false)"><span class="opt-letter">D</span>La proposition d'un RDV avec un expert formalités</button>
+    </div>
+    <div class="feedback" id="fb-q11"></div>
+  </div>
+ 
+  <div class="q-card" id="q12">
+    <span class="q-badge">Q12</span>
+    <div class="q-text">Une déclaration a été effectuée il y a plus de 20 jours et est présente sur la consultation INPI. Que doit faire le conseiller PRC ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q12',false)"><span class="opt-letter">A</span>Inviter le client à patienter encore 10 jours supplémentaires</button>
+      <button class="opt-btn" onclick="ans(this,'q12',true)"><span class="opt-letter">B</span>Notifier par mail le service clients du département concerné pour traitement urgent</button>
+      <button class="opt-btn" onclick="ans(this,'q12',false)"><span class="opt-letter">C</span>Demander au client de re-déposer sa déclaration sur le guichet unique</button>
+      <button class="opt-btn" onclick="ans(this,'q12',false)"><span class="opt-letter">D</span>Transférer directement à l'INPI sans contacter le service clients</button>
+    </div>
+    <div class="feedback" id="fb-q12"></div>
+  </div>
+ 
+  <div class="q-card" id="q13">
+    <span class="q-badge">Q13</span>
+    <div class="q-text">Quelles informations sont recueillies sur Salesforce lors d'un appel client pour un dossier GU ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q13',false)"><span class="opt-letter">A</span>Uniquement le numéro SIREN et le nom de l'entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q13',true)"><span class="opt-letter">B</span>Nom et prénom, date de naissance, adresse postale et e-mail, numéro de téléphone</button>
+      <button class="opt-btn" onclick="ans(this,'q13',false)"><span class="opt-letter">C</span>Le code APE, le statut juridique et le numéro de liasse uniquement</button>
+      <button class="opt-btn" onclick="ans(this,'q13',false)"><span class="opt-letter">D</span>Seulement le nom et le prénom du chef d'entreprise</button>
+    </div>
+    <div class="feedback" id="fb-q13"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 3 – RNE -->
+<!-- ======================================================= -->
+<div id="t3" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 3</span><span class="sec-title">Le Registre National des Entreprises (RNE)</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t3">0</strong> / 5 &nbsp;|&nbsp; <span id="sp-t3">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q14">
+    <span class="q-badge">Q14</span>
+    <div class="q-text">Quel organisme gère le Registre National des Entreprises (RNE) ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q14',false)"><span class="opt-letter">A</span>L'INSEE (Institut National de la Statistique)</button>
+      <button class="opt-btn" onclick="ans(this,'q14',false)"><span class="opt-letter">B</span>Le Ministère de l'Économie</button>
+      <button class="opt-btn" onclick="ans(this,'q14',true)"><span class="opt-letter">C</span>L'INPI (Institut National de la Propriété Industrielle)</button>
+      <button class="opt-btn" onclick="ans(this,'q14',false)"><span class="opt-letter">D</span>La CMA (Chambre de Métiers et de l'Artisanat)</button>
+    </div>
+    <div class="feedback" id="fb-q14"></div>
+  </div>
+ 
+  <div class="q-card" id="q15">
+    <span class="q-badge">Q15</span>
+    <div class="q-text">Quels registres le RNE remplace-t-il depuis 2023 ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q15',false)"><span class="opt-letter">A</span>Le CFE, le KBIS et le D1</button>
+      <button class="opt-btn" onclick="ans(this,'q15',true)"><span class="opt-letter">B</span>Le RNCS (Registre National du Commerce et des Sociétés), le Répertoire des Métiers (RM) et le Registre des Actifs Agricoles (RAA)</button>
+      <button class="opt-btn" onclick="ans(this,'q15',false)"><span class="opt-letter">C</span>Le registre de la CCI, le registre de la CMA et le registre de l'URSSAF</button>
+      <button class="opt-btn" onclick="ans(this,'q15',false)"><span class="opt-letter">D</span>Le RNA (Répertoire National des Associations) et le RNCP</button>
+    </div>
+    <div class="feedback" id="fb-q15"></div>
+  </div>
+ 
+  <div class="q-card" id="q16">
+    <span class="q-badge">Q16</span>
+    <div class="q-text">Quels types d'entreprises sont concernées par le RNE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q16',false)"><span class="opt-letter">A</span>Uniquement les artisans et les commerçants</button>
+      <button class="opt-btn" onclick="ans(this,'q16',false)"><span class="opt-letter">B</span>Uniquement les sociétés (SARL, SAS, etc.)</button>
+      <button class="opt-btn" onclick="ans(this,'q16',true)"><span class="opt-letter">C</span>Toutes les formes d'entreprises : artisans, commerçants, professions libérales, sociétés agricoles, petites et grandes entreprises</button>
+      <button class="opt-btn" onclick="ans(this,'q16',false)"><span class="opt-letter">D</span>Uniquement les entreprises de plus de 10 salariés</button>
+    </div>
+    <div class="feedback" id="fb-q16"></div>
+  </div>
+ 
+  <div class="q-card" id="q17">
+    <span class="q-badge">Q17</span>
+    <div class="q-text">Quelles informations le RNE centralise-t-il sur chaque entreprise ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q17',false)"><span class="opt-letter">A</span>Uniquement le numéro SIREN et le chiffre d'affaires</button>
+      <button class="opt-btn" onclick="ans(this,'q17',true)"><span class="opt-letter">B</span>La dénomination, le SIREN/SIRET, l'activité exercée, l'adresse du siège social, l'identité du dirigeant et le statut juridique</button>
+      <button class="opt-btn" onclick="ans(this,'q17',false)"><span class="opt-letter">C</span>Seulement les informations comptables et fiscales de l'entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q17',false)"><span class="opt-letter">D</span>Les informations confidentielles de l'entreprise, non accessibles au public</button>
+    </div>
+    <div class="feedback" id="fb-q17"></div>
+  </div>
+ 
+  <div class="q-card" id="q18">
+    <span class="q-badge">Q18</span>
+    <div class="q-text">Où sont immatriculées (déclarées) les associations, contrairement aux entreprises qui passent par le RNE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q18',false)"><span class="opt-letter">A</span>Au guichet unique formalites.entreprises.gouv.fr</button>
+      <button class="opt-btn" onclick="ans(this,'q18',false)"><span class="opt-letter">B</span>Auprès de la CMA du département</button>
+      <button class="opt-btn" onclick="ans(this,'q18',true)"><span class="opt-letter">C</span>Auprès de la préfecture ou de la sous-préfecture du département où se trouve le siège social, dans le Répertoire National des Associations (RNA)</button>
+      <button class="opt-btn" onclick="ans(this,'q18',false)"><span class="opt-letter">D</span>Auprès de la CCI ou de la CMA selon l'activité exercée</button>
+    </div>
+    <div class="feedback" id="fb-q18"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 4 – FORMES JURIDIQUES -->
+<!-- ======================================================= -->
+<div id="t4" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 4</span><span class="sec-title">Les Formes Juridiques</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t4">0</strong> / 8 &nbsp;|&nbsp; <span id="sp-t4">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q19">
+    <span class="q-badge">Q19</span>
+    <div class="q-text">Quelle est la différence fondamentale entre une personne physique et une personne morale selon le document ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q19',false)"><span class="opt-letter">A</span>La personne physique peut avoir des associés, la morale non</button>
+      <button class="opt-btn" onclick="ans(this,'q19',true)"><span class="opt-letter">B</span>La personne physique est un individu (être humain) dont la durée d'existence est limitée à la vie humaine ; la personne morale est une entité abstraite à existence juridique propre, potentiellement illimitée</button>
+      <button class="opt-btn" onclick="ans(this,'q19',false)"><span class="opt-letter">C</span>La personne physique est soumise à l'IS, la morale à l'IR uniquement</button>
+      <button class="opt-btn" onclick="ans(this,'q19',false)"><span class="opt-letter">D</span>Il n'y a aucune différence pratique entre les deux</button>
+    </div>
+    <div class="feedback" id="fb-q19"></div>
+  </div>
+ 
+  <div class="q-card" id="q20">
+    <span class="q-badge">Q20</span>
+    <div class="q-text">Depuis la réforme de 2022, que se passe-t-il automatiquement lors de la création d'une Entreprise Individuelle (EI) ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q20',false)"><span class="opt-letter">A</span>L'entrepreneur est automatiquement soumis à l'Impôt sur les Sociétés (IS)</button>
+      <button class="opt-btn" onclick="ans(this,'q20',true)"><span class="opt-letter">B</span>La séparation entre le patrimoine professionnel et le patrimoine personnel est automatique, sans déclaration d'affectation (remplace l'EIRL)</button>
+      <button class="opt-btn" onclick="ans(this,'q20',false)"><span class="opt-letter">C</span>L'entrepreneur doit obligatoirement opter pour le régime micro-entrepreneur</button>
+      <button class="opt-btn" onclick="ans(this,'q20',false)"><span class="opt-letter">D</span>Une double immatriculation au RM et au RCS est requise</button>
+    </div>
+    <div class="feedback" id="fb-q20"></div>
+  </div>
+ 
+  <div class="q-card" id="q21">
+    <span class="q-badge">Q21</span>
+    <div class="q-text">Dans une SARL, comment s'appelle le dirigeant et combien d'associés peut-elle compter au maximum ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q21',false)"><span class="opt-letter">A</span>Président, maximum 50 associés</button>
+      <button class="opt-btn" onclick="ans(this,'q21',true)"><span class="opt-letter">B</span>Gérant, minimum 2 et maximum 100 associés</button>
+      <button class="opt-btn" onclick="ans(this,'q21',false)"><span class="opt-letter">C</span>Directeur Général, minimum 1 et maximum 200 associés</button>
+      <button class="opt-btn" onclick="ans(this,'q21',false)"><span class="opt-letter">D</span>Gérant, minimum 1 et maximum 50 associés</button>
+    </div>
+    <div class="feedback" id="fb-q21"></div>
+  </div>
+ 
+  <div class="q-card" id="q22">
+    <span class="q-badge">Q22</span>
+    <div class="q-text">Quelle est la particularité du régime social du Président d'une SAS ou SASU ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q22',false)"><span class="opt-letter">A</span>Il relève du SSI (Sécurité Sociale des Indépendants) comme les gérants de SARL</button>
+      <button class="opt-btn" onclick="ans(this,'q22',true)"><span class="opt-letter">B</span>Il ne relève pas du SSI ; il reste au régime général classique (assimilé salarié)</button>
+      <button class="opt-btn" onclick="ans(this,'q22',false)"><span class="opt-letter">C</span>Il est considéré comme TNS (Travailleur Non Salarié) dans tous les cas</button>
+      <button class="opt-btn" onclick="ans(this,'q22',false)"><span class="opt-letter">D</span>Il est exempté de cotisations sociales la première année</button>
+    </div>
+    <div class="feedback" id="fb-q22"></div>
+  </div>
+ 
+  <div class="q-card" id="q23">
+    <span class="q-badge">Q23</span>
+    <div class="q-text">Dans une SAS, comment est divisé le capital social ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q23',false)"><span class="opt-letter">A</span>En parts sociales</button>
+      <button class="opt-btn" onclick="ans(this,'q23',true)"><span class="opt-letter">B</span>En actions</button>
+      <button class="opt-btn" onclick="ans(this,'q23',false)"><span class="opt-letter">C</span>En apports en nature uniquement</button>
+      <button class="opt-btn" onclick="ans(this,'q23',false)"><span class="opt-letter">D</span>En obligations convertibles</button>
+    </div>
+    <div class="feedback" id="fb-q23"></div>
+  </div>
+ 
+  <div class="q-card" id="q24">
+    <span class="q-badge">Q24</span>
+    <div class="q-text">Quelle opération est requise lorsqu'on passe d'une EI à une SARL ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q24',false)"><span class="opt-letter">A</span>Une simple formalité de modification</button>
+      <button class="opt-btn" onclick="ans(this,'q24',true)"><span class="opt-letter">B</span>Une formalité de radiation (de l'EI) + une formalité d'immatriculation (de la SARL) — deux opérations distinctes</button>
+      <button class="opt-btn" onclick="ans(this,'q24',false)"><span class="opt-letter">C</span>Uniquement un changement de statut sans radiation</button>
+      <button class="opt-btn" onclick="ans(this,'q24',false)"><span class="opt-btn"><span class="opt-letter">D</span>Aucune démarche, le SIREN reste le même</span></button>
+    </div>
+    <div class="feedback" id="fb-q24"></div>
+  </div>
+ 
+  <div class="q-card" id="q25">
+    <span class="q-badge">Q25</span>
+    <div class="q-text">Quel est le régime fiscal par défaut d'une SAS ou SARL ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q25',false)"><span class="opt-letter">A</span>L'impôt sur le revenu (IR) sans option possible</button>
+      <button class="opt-btn" onclick="ans(this,'q25',true)"><span class="opt-letter">B</span>L'impôt sur les sociétés (IS) par défaut, avec option possible pour l'IR sous conditions</button>
+      <button class="opt-btn" onclick="ans(this,'q25',false)"><span class="opt-letter">C</span>Le régime micro-fiscal simplifié</button>
+      <button class="opt-btn" onclick="ans(this,'q25',false)"><span class="opt-letter">D</span>La franchise en base de TVA obligatoire</button>
+    </div>
+    <div class="feedback" id="fb-q25"></div>
+  </div>
+ 
+  <div class="q-card" id="q26">
+    <span class="q-badge">Q26</span>
+    <div class="q-text">Que se passe-t-il pour le SIREN lors du passage d'une SAS à une SASU ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q26',false)"><span class="opt-letter">A</span>Un nouveau SIREN est attribué car il s'agit d'une nouvelle structure</button>
+      <button class="opt-btn" onclick="ans(this,'q26',true)"><span class="opt-letter">B</span>Le SIREN reste le même car il s'agit d'une formalité de modification (pas de radiation)</button>
+      <button class="opt-btn" onclick="ans(this,'q26',false)"><span class="opt-letter">C</span>Le SIREN est suspendu pendant la période de transition</button>
+      <button class="opt-btn" onclick="ans(this,'q26',false)"><span class="opt-letter">D</span>Le SIREN est radié puis réattribué après 6 mois</button>
+    </div>
+    <div class="feedback" id="fb-q26"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 5 – SIREN / SIRET -->
+<!-- ======================================================= -->
+<div id="t5" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 5</span><span class="sec-title">Le Numéro SIREN / SIRET</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t5">0</strong> / 6 &nbsp;|&nbsp; <span id="sp-t5">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q27">
+    <span class="q-badge">Q27</span>
+    <div class="q-text">Combien de chiffres comporte un numéro SIRET et comment est-il composé ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q27',false)"><span class="opt-letter">A</span>9 chiffres correspondant uniquement au SIREN</button>
+      <button class="opt-btn" onclick="ans(this,'q27',true)"><span class="opt-letter">B</span>14 chiffres = SIREN (9 chiffres) + NIC (5 chiffres)</button>
+      <button class="opt-btn" onclick="ans(this,'q27',false)"><span class="opt-letter">C</span>10 chiffres attribués directement par l'INPI</button>
+      <button class="opt-btn" onclick="ans(this,'q27',false)"><span class="opt-letter">D</span>12 chiffres = SIREN (9) + code département (2) + clé de contrôle (1)</button>
+    </div>
+    <div class="feedback" id="fb-q27"></div>
+  </div>
+ 
+  <div class="q-card" id="q28">
+    <span class="q-badge">Q28</span>
+    <div class="q-text">Quel organisme attribue le numéro SIREN lors de la création d'une entreprise ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q28',false)"><span class="opt-letter">A</span>L'INPI</button>
+      <button class="opt-btn" onclick="ans(this,'q28',false)"><span class="opt-letter">B</span>Le Greffe du Tribunal de Commerce</button>
+      <button class="opt-btn" onclick="ans(this,'q28',true)"><span class="opt-letter">C</span>L'INSEE</button>
+      <button class="opt-btn" onclick="ans(this,'q28',false)"><span class="opt-letter">D</span>L'URSSAF</button>
+    </div>
+    <div class="feedback" id="fb-q28"></div>
+  </div>
+ 
+  <div class="q-card" id="q29">
+    <span class="q-badge">Q29</span>
+    <div class="q-text">Pour une personne physique (ex : micro-entrepreneur), que se passe-t-il pour son SIREN si elle change d'activité (ex : artisan → consultant) ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q29',false)"><span class="opt-letter">A</span>Elle reçoit un nouveau SIREN car l'activité est différente</button>
+      <button class="opt-btn" onclick="ans(this,'q29',true)"><span class="opt-letter">B</span>Le SIREN reste le même à vie car c'est toujours la même personne physique</button>
+      <button class="opt-btn" onclick="ans(this,'q29',false)"><span class="opt-letter">C</span>Le SIREN est suspendu le temps du changement d'activité</button>
+      <button class="opt-btn" onclick="ans(this,'q29',false)"><span class="opt-letter">D</span>Le SIREN est radié puis recréé avec un numéro différent</button>
+    </div>
+    <div class="feedback" id="fb-q29"></div>
+  </div>
+ 
+  <div class="q-card" id="q30">
+    <span class="q-badge">Q30</span>
+    <div class="q-text">Si une personne physique passe de son EI à une SAS (société), que se passe-t-il pour le SIREN ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q30',false)"><span class="opt-letter">A</span>Le SIREN reste identique car c'est la même personne</button>
+      <button class="opt-btn" onclick="ans(this,'q30',true)"><span class="opt-letter">B</span>Le SIREN change car il s'agit désormais d'une personne morale (entité juridique distincte)</button>
+      <button class="opt-btn" onclick="ans(this,'q30',false)"><span class="opt-letter">C</span>Le SIREN est temporairement suspendu pendant 3 mois</button>
+      <button class="opt-btn" onclick="ans(this,'q30',false)"><span class="opt-letter">D</span>Le SIREN est partagé entre l'EI et la nouvelle société pendant 1 an</button>
+    </div>
+    <div class="feedback" id="fb-q30"></div>
+  </div>
+ 
+  <div class="q-card" id="q31">
+    <span class="q-badge">Q31</span>
+    <div class="q-text">Pour une personne morale (ex : SARL), que devient le SIREN en cas de dissolution et radiation ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q31',false)"><span class="opt-letter">A</span>Le SIREN est conservé et peut être réutilisé pour une nouvelle société</button>
+      <button class="opt-btn" onclick="ans(this,'q31',true)"><span class="opt-letter">B</span>Le SIREN est supprimé à la radiation ; si les associés créent une nouvelle société, un nouveau SIREN est attribué</button>
+      <button class="opt-btn" onclick="ans(this,'q31',false)"><span class="opt-letter">C</span>Le SIREN est archivé pendant 5 ans avant d'être définitivement supprimé</button>
+      <button class="opt-btn" onclick="ans(this,'q31',false)"><span class="opt-letter">D</span>Le SIREN est transféré au dernier gérant à titre personnel</button>
+    </div>
+    <div class="feedback" id="fb-q31"></div>
+  </div>
+ 
+  <div class="q-card" id="q32">
+    <span class="q-badge">Q32</span>
+    <div class="q-text">Qu'identifie le SIRET par rapport au SIREN ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q32',false)"><span class="opt-letter">A</span>Le SIRET identifie l'entreprise au niveau national, le SIREN identifie chaque établissement</button>
+      <button class="opt-btn" onclick="ans(this,'q32',true)"><span class="opt-letter">B</span>Le SIREN identifie l'entreprise au niveau national, le SIRET identifie chaque lieu d'activité (établissement)</button>
+      <button class="opt-btn" onclick="ans(this,'q32',false)"><span class="opt-letter">C</span>Le SIRET est réservé aux sociétés, le SIREN aux personnes physiques</button>
+      <button class="opt-btn" onclick="ans(this,'q32',false)"><span class="opt-letter">D</span>Il n'y a pas de différence : SIREN et SIRET sont synonymes</button>
+    </div>
+    <div class="feedback" id="fb-q32"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 6 – CODES APE ET APRM -->
+<!-- ======================================================= -->
+<div id="t6" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 6</span><span class="sec-title">Le Code APE et le Code APRM</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t6">0</strong> / 5 &nbsp;|&nbsp; <span id="sp-t6">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q33">
+    <span class="q-badge">Q33</span>
+    <div class="q-text">Comment est composé un code APE et qui l'attribue ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q33',false)"><span class="opt-letter">A</span>3 chiffres + 2 lettres, attribué par la CMA</button>
+      <button class="opt-btn" onclick="ans(this,'q33',true)"><span class="opt-letter">B</span>4 chiffres + 1 lettre, attribué par l'INSEE selon la nomenclature NAF</button>
+      <button class="opt-btn" onclick="ans(this,'q33',false)"><span class="opt-letter">C</span>5 chiffres uniquement, attribué par l'INPI lors de l'immatriculation</button>
+      <button class="opt-btn" onclick="ans(this,'q33',false)"><span class="opt-letter">D</span>2 lettres + 4 chiffres, attribué par le Greffe du Tribunal</button>
+    </div>
+    <div class="feedback" id="fb-q33"></div>
+  </div>
+ 
+  <div class="q-card" id="q34">
+    <span class="q-badge">Q34</span>
+    <div class="q-text">Quand une entreprise exerce plusieurs activités, quel critère détermine son code APE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q34',false)"><span class="opt-letter">A</span>L'activité déclarée en premier lors de la création</button>
+      <button class="opt-btn" onclick="ans(this,'q34',true)"><span class="opt-letter">B</span>L'activité qui génère le chiffre d'affaires le plus important</button>
+      <button class="opt-btn" onclick="ans(this,'q34',false)"><span class="opt-letter">C</span>L'activité qui emploie le plus de salariés</button>
+      <button class="opt-btn" onclick="ans(this,'q34',false)"><span class="opt-letter">D</span>L'activité choisie librement par l'entrepreneur sans règle précise</button>
+    </div>
+    <div class="feedback" id="fb-q34"></div>
+  </div>
+ 
+  <div class="q-card" id="q35">
+    <span class="q-badge">Q35</span>
+    <div class="q-text">Quelle est l'une des utilisations administratives importantes du code APE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q35',false)"><span class="opt-letter">A</span>Déterminer automatiquement le taux d'imposition de l'entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q35',true)"><span class="opt-letter">B</span>Déterminer la convention collective applicable aux salariés de l'entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q35',false)"><span class="opt-letter">C</span>Fixer le montant des cotisations URSSAF</button>
+      <button class="opt-btn" onclick="ans(this,'q35',false)"><span class="opt-letter">D</span>Attribuer le numéro SIRET à chaque établissement</button>
+    </div>
+    <div class="feedback" id="fb-q35"></div>
+  </div>
+ 
+  <div class="q-card" id="q36">
+    <span class="q-badge">Q36</span>
+    <div class="q-text">Quelle est la principale différence entre le code APE et le code APRM ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q36',false)"><span class="opt-letter">A</span>Le code APE est attribué par la CMA, le code APRM par l'INSEE</button>
+      <button class="opt-btn" onclick="ans(this,'q36',true)"><span class="opt-letter">B</span>Le code APE (attribué par l'INSEE) concerne toutes les entreprises ; le code APRM (attribué par la CMA) est spécifique aux entreprises artisanales et identifie leur activité dans le Répertoire des Métiers</button>
+      <button class="opt-btn" onclick="ans(this,'q36',false)"><span class="opt-letter">C</span>Le code APRM est utilisé pour les statistiques nationales, le code APE pour les statistiques régionales</button>
+      <button class="opt-btn" onclick="ans(this,'q36',false)"><span class="opt-letter">D</span>Il n'y a aucune différence, les deux codes sont identiques</button>
+    </div>
+    <div class="feedback" id="fb-q36"></div>
+  </div>
+ 
+  <div class="q-card" id="q37">
+    <span class="q-badge">Q37</span>
+    <div class="q-text">Le code APE a-t-il une valeur juridique directe ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q37',false)"><span class="opt-letter">A</span>Oui, il détermine directement les obligations légales de l'entreprise</button>
+      <button class="opt-btn" onclick="ans(this,'q37',true)"><span class="opt-letter">B</span>Non, le code APE n'a pas de valeur juridique directe, mais il influence plusieurs aspects administratifs (convention collective, accès aux aides…)</button>
+      <button class="opt-btn" onclick="ans(this,'q37',false)"><span class="opt-letter">C</span>Oui, il est requis pour toute démarche juridique en France</button>
+      <button class="opt-btn" onclick="ans(this,'q37',false)"><span class="opt-letter">D</span>Non, il est purement informatif sans aucune conséquence administrative</button>
+    </div>
+    <div class="feedback" id="fb-q37"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 7 – TITRES ARTISAN -->
+<!-- ======================================================= -->
+<div id="t7" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 7</span><span class="sec-title">Les Titres : Artisan, Maître Artisan, Artisan d'Art</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t7">0</strong> / 6 &nbsp;|&nbsp; <span id="sp-t7">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q38">
+    <span class="q-badge">Q38</span>
+    <div class="q-text">Quelles sont les conditions pour obtenir le titre d'artisan ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q38',false)"><span class="opt-letter">A</span>Avoir un capital minimum de 10 000 € et être inscrit à la CCI</button>
+      <button class="opt-btn" onclick="ans(this,'q38',true)"><span class="opt-letter">B</span>Être immatriculé au RNE, exercer personnellement une activité artisanale manuelle, et justifier d'un CAP/BEP dans le métier OR de 3 ans d'expérience professionnelle</button>
+      <button class="opt-btn" onclick="ans(this,'q38',false)"><span class="opt-letter">C</span>Uniquement être titulaire d'un diplôme de niveau BAC dans le métier exercé</button>
+      <button class="opt-btn" onclick="ans(this,'q38',false)"><span class="opt-letter">D</span>Avoir exercé pendant au moins 5 ans et être membre d'une organisation professionnelle</button>
+    </div>
+    <div class="feedback" id="fb-q38"></div>
+  </div>
+ 
+  <div class="q-card" id="q39">
+    <span class="q-badge">Q39</span>
+    <div class="q-text">Par quelle voie principale peut-on devenir maître artisan via un diplôme ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q39',false)"><span class="opt-letter">A</span>Être titulaire d'un CAP + 5 ans d'expérience professionnelle</button>
+      <button class="opt-btn" onclick="ans(this,'q39',true)"><span class="opt-letter">B</span>Être titulaire du Brevet de Maîtrise (BM) dans le métier + 2 ans d'expérience professionnelle</button>
+      <button class="opt-btn" onclick="ans(this,'q39',false)"><span class="opt-letter">C</span>Être titulaire d'un Master en gestion d'entreprise artisanale</button>
+      <button class="opt-btn" onclick="ans(this,'q39',false)"><span class="opt-letter">D</span>Être titulaire d'un BTS + 3 ans d'expérience dans le secteur artisanal</button>
+    </div>
+    <div class="feedback" id="fb-q39"></div>
+  </div>
+ 
+  <div class="q-card" id="q40">
+    <span class="q-badge">Q40</span>
+    <div class="q-text">Par quelle voie d'expérience peut-on devenir maître artisan, et quelles sont les conditions requises ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q40',true)"><span class="opt-letter">A</span>Être artisan depuis au moins 10 ans, avoir apporté une contribution au métier, et avoir formé au moins 3 apprentis dont 2 ont obtenu leur diplôme</button>
+      <button class="opt-btn" onclick="ans(this,'q40',false)"><span class="opt-letter">B</span>Être artisan depuis 5 ans et avoir participé à un concours régional</button>
+      <button class="opt-btn" onclick="ans(this,'q40',false)"><span class="opt-letter">C</span>Avoir formé 10 apprentis sans condition d'ancienneté</button>
+      <button class="opt-btn" onclick="ans(this,'q40',false)"><span class="opt-letter">D</span>Être artisan depuis 20 ans uniquement</button>
+    </div>
+    <div class="feedback" id="fb-q40"></div>
+  </div>
+ 
+  <div class="q-card" id="q41">
+    <span class="q-badge">Q41</span>
+    <div class="q-text">Quel est le coût du RDV économique "mon diagnostic projet" pour obtenir le titre de maître artisan ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q41',false)"><span class="opt-letter">A</span>Gratuit pour le premier rendez-vous</button>
+      <button class="opt-btn" onclick="ans(this,'q41',true)"><span class="opt-letter">B</span>132 € (pas de gratuité sur ce rendez-vous)</button>
+      <button class="opt-btn" onclick="ans(this,'q41',false)"><span class="opt-letter">C</span>50 € avec une possibilité de remboursement partiel</button>
+      <button class="opt-btn" onclick="ans(this,'q41',false)"><span class="opt-letter">D</span>110 € TTC comme les formalités d'immatriculation</button>
+    </div>
+    <div class="feedback" id="fb-q41"></div>
+  </div>
+ 
+  <div class="q-card" id="q42">
+    <span class="q-badge">Q42</span>
+    <div class="q-text">Quelle durée minimale d'expérience est requise pour obtenir le titre d'artisan d'art en l'absence de diplôme ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q42',false)"><span class="opt-letter">A</span>1 an d'expérience</button>
+      <button class="opt-btn" onclick="ans(this,'q42',false)"><span class="opt-letter">B</span>2 ans d'expérience</button>
+      <button class="opt-btn" onclick="ans(this,'q42',true)"><span class="opt-letter">C</span>3 ans d'expérience professionnelle minimum</button>
+      <button class="opt-btn" onclick="ans(this,'q42',false)"><span class="opt-letter">D</span>5 ans d'expérience professionnelle minimum</button>
+    </div>
+    <div class="feedback" id="fb-q42"></div>
+  </div>
+ 
+  <div class="q-card" id="q43">
+    <span class="q-badge">Q43</span>
+    <div class="q-text">Combien de grandes familles professionnelles compose le champ de l'artisanat selon le décret du 2 avril 1998 ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q43',false)"><span class="opt-letter">A</span>3 familles</button>
+      <button class="opt-btn" onclick="ans(this,'q43',true)"><span class="opt-letter">B</span>4 familles : alimentation, bâtiment, fabrication (production) et services</button>
+      <button class="opt-btn" onclick="ans(this,'q43',false)"><span class="opt-letter">C</span>5 familles</button>
+      <button class="opt-btn" onclick="ans(this,'q43',false)"><span class="opt-letter">D</span>6 familles</button>
+    </div>
+    <div class="feedback" id="fb-q43"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 8 – JUSTIFICATIFS -->
+<!-- ======================================================= -->
+<div id="t8" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 8</span><span class="sec-title">Les Justificatifs d'immatriculation</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t8">0</strong> / 7 &nbsp;|&nbsp; <span id="sp-t8">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q44">
+    <span class="q-badge">Q44</span>
+    <div class="q-text">Qu'est-ce que l'extrait RNE et à quoi sert-il ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q44',false)"><span class="opt-letter">A</span>Un document fiscal attestant que l'entreprise est à jour de ses cotisations</button>
+      <button class="opt-btn" onclick="ans(this,'q44',true)"><span class="opt-letter">B</span>Une preuve officielle d'immatriculation attestant que l'entreprise existe et est déclarée ; il contient la dénomination, le SIREN/SIRET, l'adresse, l'activité et l'identité du dirigeant</button>
+      <button class="opt-btn" onclick="ans(this,'q44',false)"><span class="opt-letter">C</span>Un document de radiation de l'entreprise délivré par l'INPI</button>
+      <button class="opt-btn" onclick="ans(this,'q44',false)"><span class="opt-letter">D</span>Une attestation de chiffre d'affaires délivrée par l'INSEE</button>
+    </div>
+    <div class="feedback" id="fb-q44"></div>
+  </div>
+ 
+  <div class="q-card" id="q45">
+    <span class="q-badge">Q45</span>
+    <div class="q-text">Quelle est la différence principale entre l'extrait RNE et le Kbis ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q45',true)"><span class="opt-letter">A</span>L'extrait RNE concerne toutes les entreprises (y compris artisanales) ; le Kbis est spécifique aux entreprises commerciales immatriculées au RCS, certifié conforme par le greffe du tribunal de commerce</button>
+      <button class="opt-btn" onclick="ans(this,'q45',false)"><span class="opt-letter">B</span>Le Kbis est gratuit, l'extrait RNE est payant</button>
+      <button class="opt-btn" onclick="ans(this,'q45',false)"><span class="opt-letter">C</span>L'extrait RNE est réservé aux sociétés, le Kbis aux personnes physiques</button>
+      <button class="opt-btn" onclick="ans(this,'q45',false)"><span class="opt-letter">D</span>Ils sont strictement identiques depuis 2023</button>
+    </div>
+    <div class="feedback" id="fb-q45"></div>
+  </div>
+ 
+  <div class="q-card" id="q46">
+    <span class="q-badge">Q46</span>
+    <div class="q-text">Depuis le 1er janvier 2023, l'extrait D1 (immatriculation artisanale) existe-t-il encore ? Si non, par quoi est-il remplacé ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q46',false)"><span class="opt-letter">A</span>Oui, le D1 existe toujours et est délivré par la CMA</button>
+      <button class="opt-btn" onclick="ans(this,'q46',true)"><span class="opt-letter">B</span>Non, depuis 2023 le Répertoire des Métiers a été remplacé par le RNE ; il faut désormais utiliser un extrait d'immatriculation au RNE pour prouver l'immatriculation artisanale</button>
+      <button class="opt-btn" onclick="ans(this,'q46',false)"><span class="opt-letter">C</span>Non, il a été remplacé par le Kbis artisanal délivré par l'INPI</button>
+      <button class="opt-btn" onclick="ans(this,'q46',false)"><span class="opt-letter">D</span>Oui, il est toujours délivré mais uniquement pour les activités de la liste des 56 métiers artisanaux</button>
+    </div>
+    <div class="feedback" id="fb-q46"></div>
+  </div>
+ 
+  <div class="q-card" id="q47">
+    <span class="q-badge">Q47</span>
+    <div class="q-text">Qu'est-ce que la liasse d'immatriculation ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q47',false)"><span class="opt-letter">A</span>Un bulletin de paie récapitulatif délivré par l'URSSAF</button>
+      <button class="opt-btn" onclick="ans(this,'q47',true)"><span class="opt-letter">B</span>L'ensemble des documents déposés lors de la création d'une entreprise auprès du guichet unique ; elle constitue aussi la synthèse définitive de la formalité une fois validée</button>
+      <button class="opt-btn" onclick="ans(this,'q47',false)"><span class="opt-letter">C</span>Un formulaire de déclaration fiscale annuelle</button>
+      <button class="opt-btn" onclick="ans(this,'q47',false)"><span class="opt-letter">D</span>Un document spécifique aux sociétés contenant uniquement les statuts signés</button>
+    </div>
+    <div class="feedback" id="fb-q47"></div>
+  </div>
+ 
+  <div class="q-card" id="q48">
+    <span class="q-badge">Q48</span>
+    <div class="q-text">À quoi sert l'Attestation CE ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q48',false)"><span class="opt-letter">A</span>À attester que l'entreprise respecte les normes environnementales européennes</button>
+      <button class="opt-btn" onclick="ans(this,'q48',true)"><span class="opt-letter">B</span>À permettre à une entreprise française de travailler dans les pays frontaliers (notamment au Luxembourg) en justifiant ses qualifications professionnelles acquises dans un pays de l'UE</button>
+      <button class="opt-btn" onclick="ans(this,'q48',false)"><span class="opt-letter">C</span>À certifier que le chef d'entreprise n'a pas de condamnation judiciaire</button>
+      <button class="opt-btn" onclick="ans(this,'q48',false)"><span class="opt-letter">D</span>À attester l'inscription de l'entreprise auprès de l'Union Européenne</button>
+    </div>
+    <div class="feedback" id="fb-q48"></div>
+  </div>
+ 
+  <div class="q-card" id="q49">
+    <span class="q-badge">Q49</span>
+    <div class="q-text">Que rôle jouait l'extrait D2 avant 2023 ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q49',false)"><span class="opt-letter">A</span>Il prouvait l'immatriculation d'une entreprise artisanale</button>
+      <button class="opt-btn" onclick="ans(this,'q49',true)"><span class="opt-letter">B</span>Il prouvait la radiation d'une entreprise artisanale, délivré par la CMA après cessation d'activité</button>
+      <button class="opt-btn" onclick="ans(this,'q49',false)"><span class="opt-letter">C</span>Il attestait du rattachement d'un gérant à une société après cessation de ses fonctions (c'est le D3)</button>
+      <button class="opt-btn" onclick="ans(this,'q49',false)"><span class="opt-letter">D</span>Il attestait de la qualification professionnelle de l'artisan</button>
+    </div>
+    <div class="feedback" id="fb-q49"></div>
+  </div>
+ 
+  <div class="q-card" id="q50">
+    <span class="q-badge">Q50</span>
+    <div class="q-text">Comment retrouver le SIREN d'une entreprise individuelle dont le client ne connaît pas le numéro ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q50',false)"><span class="opt-letter">A</span>Demander le code APE et la forme juridique</button>
+      <button class="opt-btn" onclick="ans(this,'q50',true)"><span class="opt-letter">B</span>Rechercher à partir du nom et du prénom du chef d'entreprise (pour une EI) ou de la dénomination exacte (pour une société)</button>
+      <button class="opt-btn" onclick="ans(this,'q50',false)"><span class="opt-letter">C</span>Contacter directement l'INSEE par téléphone</button>
+      <button class="opt-btn" onclick="ans(this,'q50',false)"><span class="opt-letter">D</span>Impossible de retrouver le SIREN sans le numéro lui-même</button>
+    </div>
+    <div class="feedback" id="fb-q50"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 9 – CARTE AMBULANT ET DAP -->
+<!-- ======================================================= -->
+<div id="t9" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 9</span><span class="sec-title">La Carte Ambulant &amp; la DAP</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t9">0</strong> / 5 &nbsp;|&nbsp; <span id="sp-t9">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q51">
+    <span class="q-badge">Q51</span>
+    <div class="q-text">À quoi autorise la carte d'ambulant ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q51',false)"><span class="opt-letter">A</span>À exercer une activité artisanale à domicile sans déclaration</button>
+      <button class="opt-btn" onclick="ans(this,'q51',true)"><span class="opt-letter">B</span>À exercer une activité artisanale, commerciale ou de prestation de services en dehors de la commune où est fixé le siège ou domicile professionnel (marchés, foires, etc.)</button>
+      <button class="opt-btn" onclick="ans(this,'q51',false)"><span class="opt-letter">C</span>À transporter des marchandises sur tout le territoire national</button>
+      <button class="opt-btn" onclick="ans(this,'q51',false)"><span class="opt-letter">D</span>À exercer dans les pays de l'Union Européenne sans démarche supplémentaire</button>
+    </div>
+    <div class="feedback" id="fb-q51"></div>
+  </div>
+ 
+  <div class="q-card" id="q52">
+    <span class="q-badge">Q52</span>
+    <div class="q-text">Quelle est la durée de validité de la carte d'ambulant et son coût ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q52',false)"><span class="opt-letter">A</span>Valable 2 ans, coût : 50 €</button>
+      <button class="opt-btn" onclick="ans(this,'q52',true)"><span class="opt-letter">B</span>Valable 4 ans, renouvelable, coût : 30 €</button>
+      <button class="opt-btn" onclick="ans(this,'q52',false)"><span class="opt-letter">C</span>Valable 5 ans, coût : 20 €</button>
+      <button class="opt-btn" onclick="ans(this,'q52',false)"><span class="opt-letter">D</span>Valable 1 an, coût : 100 €</button>
+    </div>
+    <div class="feedback" id="fb-q52"></div>
+  </div>
+ 
+  <div class="q-card" id="q53">
+    <span class="q-badge">Q53</span>
+    <div class="q-text">En cas de double inscription CMA et RCS, qui est compétent pour délivrer la carte d'ambulant ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q53',false)"><span class="opt-letter">A</span>La CCI (Chambre de Commerce et d'Industrie)</button>
+      <button class="opt-btn" onclick="ans(this,'q53',true)"><span class="opt-letter">B</span>La CMA (Chambre de Métiers et de l'Artisanat)</button>
+      <button class="opt-btn" onclick="ans(this,'q53',false)"><span class="opt-letter">C</span>Les deux organismes conjointement</button>
+      <button class="opt-btn" onclick="ans(this,'q53',false)"><span class="opt-letter">D</span>La Préfecture du département</button>
+    </div>
+    <div class="feedback" id="fb-q53"></div>
+  </div>
+ 
+  <div class="q-card" id="q54">
+    <span class="q-badge">Q54</span>
+    <div class="q-text">Quelle est l'amende maximale en cas d'exercice sans carte d'ambulant alors qu'elle est obligatoire ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q54',false)"><span class="opt-letter">A</span>500 €</button>
+      <button class="opt-btn" onclick="ans(this,'q54',false)"><span class="opt-letter">B</span>750 €</button>
+      <button class="opt-btn" onclick="ans(this,'q54',true)"><span class="opt-letter">C</span>1 500 € (article R123-208 du Code de commerce)</button>
+      <button class="opt-btn" onclick="ans(this,'q54',false)"><span class="opt-letter">D</span>3 000 €</button>
+    </div>
+    <div class="feedback" id="fb-q54"></div>
+  </div>
+ 
+  <div class="q-card" id="q55">
+    <span class="q-badge">Q55</span>
+    <div class="q-text">Depuis la réforme de mai 2022, la Déclaration d'Affectation du Patrimoine (DAP) est-elle encore nécessaire pour une nouvelle EI ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q55',false)"><span class="opt-letter">A</span>Oui, elle reste obligatoire pour toute création d'EI</button>
+      <button class="opt-btn" onclick="ans(this,'q55',true)"><span class="opt-letter">B</span>Non, depuis 2022 la séparation du patrimoine personnel et professionnel est automatique pour toute EI nouvelle, sans formalité de déclaration d'affectation</button>
+      <button class="opt-btn" onclick="ans(this,'q55',false)"><span class="opt-letter">C</span>Oui, mais uniquement pour les EI dont le chiffre d'affaires dépasse un certain seuil</button>
+      <button class="opt-btn" onclick="ans(this,'q55',false)"><span class="opt-letter">D</span>Non, elle a été remplacée par une déclaration simplifiée faite une seule fois au guichet unique</button>
+    </div>
+    <div class="feedback" id="fb-q55"></div>
+  </div>
+</div>
+ 
+<!-- ======================================================= -->
+<!-- THÈME 10 – RDV ET PROCÉDURES -->
+<!-- ======================================================= -->
+<div id="t10" class="section">
+  <div class="sec-head"><span class="sec-pill">Thème 10</span><span class="sec-title">Rendez-vous Formalités &amp; Procédures CMA</span></div>
+  <div class="sec-score-bar">Score : <strong id="sv-t10">0</strong> / 5 &nbsp;|&nbsp; <span id="sp-t10">0 %</span></div>
+  <div class="sec-divider"></div>
+ 
+  <div class="q-card" id="q56">
+    <span class="q-badge">Q56</span>
+    <div class="q-text">Quel est le tarif CMA pour accompagner une immatriculation d'une Entreprise Individuelle ou micro-entreprise (hors redevance obligatoire) ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q56',false)"><span class="opt-letter">A</span>70 € TTC</button>
+      <button class="opt-btn" onclick="ans(this,'q56',true)"><span class="opt-letter">B</span>110 € TTC</button>
+      <button class="opt-btn" onclick="ans(this,'q56',false)"><span class="opt-letter">C</span>132 € TTC</button>
+      <button class="opt-btn" onclick="ans(this,'q56',false)"><span class="opt-letter">D</span>150 € TTC</button>
+    </div>
+    <div class="feedback" id="fb-q56"></div>
+  </div>
+ 
+  <div class="q-card" id="q57">
+    <span class="q-badge">Q57</span>
+    <div class="q-text">Quels sont les avantages inclus dans le PASS CMA LIBERTÉ ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q57',false)"><span class="opt-letter">A</span>Uniquement la prise en charge de 2 formalités par an</button>
+      <button class="opt-btn" onclick="ans(this,'q57',true)"><span class="opt-letter">B</span>Un conseiller dédié, prise en charge à 100% de 2 formalités/an, 1h de conseil sur mesure/an, 1 formation à distance avec reste à charge offert + 25% de réduction sur les formations, réductions partenaires</button>
+      <button class="opt-btn" onclick="ans(this,'q57',false)"><span class="opt-letter">C</span>Une remise de 50% sur toutes les formalités sans limite annuelle</button>
+      <button class="opt-btn" onclick="ans(this,'q57',false)"><span class="opt-letter">D</span>Un accès illimité aux RDV formalités sans frais supplémentaires</button>
+    </div>
+    <div class="feedback" id="fb-q57"></div>
+  </div>
+ 
+  <div class="q-card" id="q58">
+    <span class="q-badge">Q58</span>
+    <div class="q-text">Quel est le tarif mensuel du PASS CMA LIBERTÉ et quel est l'engagement minimum ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q58',false)"><span class="opt-letter">A</span>9,90 € HT/mois, engagement 6 mois</button>
+      <button class="opt-btn" onclick="ans(this,'q58',true)"><span class="opt-letter">B</span>19,90 € HT/mois, engagement 12 mois</button>
+      <button class="opt-btn" onclick="ans(this,'q58',false)"><span class="opt-letter">C</span>29,90 € TTC/mois, sans engagement</button>
+      <button class="opt-btn" onclick="ans(this,'q58',false)"><span class="opt-letter">D</span>15,00 € HT/mois, engagement 24 mois</button>
+    </div>
+    <div class="feedback" id="fb-q58"></div>
+  </div>
+ 
+  <div class="q-card" id="q59">
+    <span class="q-badge">Q59</span>
+    <div class="q-text">En cas d'absence de rendez-vous disponibles sur le site dont dépend le client, quels sont les chefs-lieux proposant des RDV à distance ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q59',false)"><span class="opt-letter">A</span>Calais (CP62), Douai (CP59), Laon (CP02), Amiens (CP80), Compiègne (CP60)</button>
+      <button class="opt-btn" onclick="ans(this,'q59',true)"><span class="opt-letter">B</span>Lille (CP59), Beauvais (CP60), Urcel (CP02), Arras (CP62), Boves (CP80)</button>
+      <button class="opt-btn" onclick="ans(this,'q59',false)"><span class="opt-letter">C</span>Dunkerque (CP59), Saint-Omer (CP62), Maubeuge (CP59), Péronne (CP80)</button>
+      <button class="opt-btn" onclick="ans(this,'q59',false)"><span class="opt-letter">D</span>Tourcoing (CP59), Lens (CP62), Soissons (CP02), Abbeville (CP80)</button>
+    </div>
+    <div class="feedback" id="fb-q59"></div>
+  </div>
+ 
+  <div class="q-card" id="q60">
+    <span class="q-badge">Q60</span>
+    <div class="q-text">Pour les RDV formalités des entreprises non artisanales, quel délai minimum doit être respecté pour programmer le rendez-vous ?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="ans(this,'q60',false)"><span class="opt-letter">A</span>Jamais sous 48 heures uniquement</button>
+      <button class="opt-btn" onclick="ans(this,'q60',true)"><span class="opt-letter">B</span>Dans les 7 jours à venir (jamais sous 24h ou 48h) pour permettre à nos experts de préparer efficacement le dossier</button>
+      <button class="opt-btn" onclick="ans(this,'q60',false)"><span class="opt-letter">C</span>Dans les 30 jours, sans délai minimum</button>
+      <button class="opt-btn" onclick="ans(this,'q60',false)"><span class="opt-letter">D</span>Dans les 3 jours ouvrés minimum</button>
+    </div>
+    <div class="feedback" id="fb-q60"></div>
+  </div>
+</div>
+ 
+</main>
+ 
+<script>
+// ─── FEEDBACKS ────────────────────────────────────────────
+const OK = {
+  q1:"✅ Le CFE est un guichet administratif unique créé pour simplifier les démarches de création, modification ou cessation d'activité d'une entreprise, en centralisant toutes les formalités vers les différents organismes concernés.",
+  q2:"✅ Avant 1981, il fallait se rendre dans plusieurs administrations différentes (INSEE, impôts, URSSAF, greffe du tribunal, etc.). Le CFE a été créé pour simplifier ces démarches en centralisant les dossiers.",
+  q3:"✅ La loi PACTE (n° 2019-486 du 22 mai 2019) vise à faciliter la croissance des entreprises. Elle a prévu la dématérialisation des formalités via un guichet unique à partir du 1er janvier 2023.",
+  q4:"✅ Le guichet unique a remplacé 6 réseaux de CFE : CCI, CMA, Chambres d'agriculture, Greffiers des tribunaux de commerce, URSSAF et services des impôts (DGFIP).",
+  q5:"✅ Les chambres des notaires ne faisaient pas partie des 6 réseaux CFE. Les 6 réseaux étaient : CCI, CMA, Chambres d'agriculture, Greffiers des tribunaux de commerce, URSSAF et DGFIP.",
+  q6:"✅ Le CFE permet de gérer les 3 étapes de la vie de l'entreprise : la création (immatriculation et obtention du SIREN/SIRET), la modification (changement d'adresse, d'activité, de dirigeant) et la cessation (radiation).",
+  q7:"✅ Le guichet unique officiel est formalites.entreprises.gouv.fr. Il est accessible 24h/24 et a remplacé les anciens CFE depuis 2023.",
+  q8:"✅ Le chef d'entreprise peut se faire représenter par un délégataire (salarié autorisé via une délégation) ou un mandataire (toute personne, comme la CMA, via un contrat de mandat). Une copie de l'acte doit être transmise lors de la formalité.",
+  q9:"✅ L'accès des agents CMA est strictement limité aux activités artisanales installées dans la région Hauts-de-France. Un dossier parisien ou une activité purement commerciale ne peuvent pas être consultés.",
+  q10:"✅ Un client exerçant une activité uniquement commerciale doit être réorienté vers la CCI (Chambre de Commerce et d'Industrie) dont il dépend.",
+  q11:"✅ Il ne faut jamais indiquer de délai de traitement au client. Le suivi doit être effectué par ses soins directement depuis son espace personnel sur le Guichet Unique.",
+  q12:"✅ Si la déclaration date de plus de 20 jours et est présente sur l'INPI, le conseiller doit notifier par mail le service clients du département concerné pour un traitement urgent.",
+  q13:"✅ Lors d'un appel pour un dossier GU, les informations recueillies sur Salesforce sont : nom et prénom, date de naissance, adresse postale et e-mail, numéro de téléphone.",
+  q14:"✅ Le RNE est géré par l'INPI (Institut National de la Propriété Industrielle), qui centralise toutes les données légales des entreprises françaises depuis 2023.",
+  q15:"✅ Depuis 2023, le RNE remplace : le RNCS (Registre National du Commerce et des Sociétés), le Répertoire des Métiers (RM) et le Registre des Actifs Agricoles (RAA).",
+  q16:"✅ Le RNE concerne toutes les formes d'entreprises : artisans, commerçants, professions libérales, sociétés agricoles, petites et grandes entreprises.",
+  q17:"✅ Le RNE centralise : la dénomination, le numéro SIREN et SIRET, l'activité exercée, l'adresse du siège social, l'identité du dirigeant et le statut juridique. Ces informations sont publiques.",
+  q18:"✅ Les associations sont immatriculées (déclarées) auprès de la préfecture ou sous-préfecture du département du siège social, et enregistrées dans le RNA (Répertoire National des Associations).",
+  q19:"✅ La personne physique est un individu dont l'existence est limitée à la vie humaine. La personne morale est une entité abstraite (société, association) à existence juridique propre, potentiellement illimitée, représentée par un dirigeant.",
+  q20:"✅ Depuis la réforme de 2022, toute création d'EI prévoit automatiquement la séparation entre le patrimoine personnel et professionnel, sans déclaration d'affectation. L'EIRL n'existe plus pour les nouvelles créations.",
+  q21:"✅ Dans une SARL, le dirigeant s'appelle le gérant. La SARL compte entre 2 associés minimum et 100 associés maximum (personnes physiques ou morales).",
+  q22:"✅ Le Président d'une SAS ou SASU ne relève pas du SSI. Il reste au régime général classique (assimilé salarié), contrairement au gérant majoritaire de SARL qui relève du SSI (TNS).",
+  q23:"✅ Dans une SAS, le capital est divisé en actions (contrairement à la SARL où il est divisé en parts sociales).",
+  q24:"✅ Le passage d'une EI à une SARL nécessite deux opérations distinctes : une formalité de radiation (clôture de l'EI) + une formalité d'immatriculation (création de la SARL). Le SIREN change car on passe d'une personne physique à une personne morale.",
+  q25:"✅ Les sociétés (SAS, SARL, SARLU, SASU) sont soumises à l'IS (Impôt sur les Sociétés) par défaut, avec une option possible pour l'IR sous certaines conditions.",
+  q26:"✅ Le passage SAS → SASU est une formalité de modification (pas de radiation ni création). Le SIREN reste donc le même.",
+  q27:"✅ Le SIRET comprend 14 chiffres = SIREN (9 chiffres, identité nationale) + NIC (5 chiffres, Numéro Interne de Classement identifiant chaque établissement).",
+  q28:"✅ C'est l'INSEE qui attribue le numéro SIREN lors de la création de l'entreprise via le guichet unique.",
+  q29:"✅ Pour une personne physique, le SIREN reste le même à vie, même en cas de changement d'activité, fermeture ou réouverture. C'est un numéro personnel lié à l'individu.",
+  q30:"✅ Le passage EI → SAS entraîne un changement de SIREN car on passe d'une personne physique (l'entrepreneur = l'entreprise) à une personne morale (entité juridique distincte). EI vers SAS = Siren différent.",
+  q31:"✅ Pour une personne morale, le SIREN est lié à la durée de vie de la société. À la radiation, le SIREN disparaît. Si les mêmes associés recréent une société, un nouveau SIREN est attribué.",
+  q32:"✅ SIREN = identifie l'entreprise au niveau national (9 chiffres). SIRET = identifie chaque lieu d'activité / établissement (14 chiffres = SIREN + NIC).",
+  q33:"✅ Le code APE est composé de 4 chiffres + 1 lettre (ex. 5610A = Restauration traditionnelle), attribué par l'INSEE selon la nomenclature NAF lors de la création de l'entreprise.",
+  q34:"✅ Quand une entreprise exerce plusieurs activités, c'est l'activité qui génère le chiffre d'affaires le plus important qui détermine le code APE.",
+  q35:"✅ L'une des utilisations importantes du code APE est de déterminer la convention collective applicable aux salariés de l'entreprise.",
+  q36:"✅ Le code APE est attribué par l'INSEE à toutes les entreprises. Le code APRM est attribué par la CMA aux seules entreprises artisanales, pour les identifier dans le Répertoire des Métiers (format : 4 chiffres + 2 lettres).",
+  q37:"✅ Le code APE n'a pas de valeur juridique directe, mais il influence plusieurs aspects administratifs (convention collective, accès aux marchés publics, aides, assurances…). Il doit refléter fidèlement l'activité principale.",
+  q38:"✅ Conditions du titre artisan : être immatriculé au RNE, exercer personnellement une activité artisanale manuelle, ET justifier soit d'un CAP/BEP dans le métier, soit de 3 ans d'expérience professionnelle.",
+  q39:"✅ Voie diplôme pour le titre de maître artisan : être titulaire du Brevet de Maîtrise (BM) dans le métier + 2 ans d'expérience professionnelle.",
+  q40:"✅ Voie expérience pour le maître artisan : être artisan depuis au moins 10 ans, avoir contribué au métier (formation d'apprentis, innovation, concours…), et avoir formé au moins 3 apprentis dont 2 ont obtenu leur diplôme.",
+  q41:"✅ Le RDV 'mon diagnostic projet' pour le titre de maître artisan est facturé 132 € — il n'y a pas de gratuité sur ce rendez-vous, même pour le premier.",
+  q42:"✅ Pour le titre d'artisan d'art, en l'absence de diplôme, il faut justifier d'au moins 3 années d'expérience professionnelle dans un métier d'art figurant sur la liste officielle.",
+  q43:"✅ Le champ de l'artisanat comprend 56 activités réparties en 4 familles : alimentation, bâtiment, fabrication (production) et services.",
+  q44:"✅ L'extrait RNE est la preuve officielle d'immatriculation de l'entreprise au registre national. Il contient la dénomination, le SIREN/SIRET, l'adresse, le code APE, l'identité du dirigeant et la date d'immatriculation.",
+  q45:"✅ L'extrait RNE concerne toutes les entreprises (y compris artisanales). Le Kbis est spécifique aux entreprises commerciales immatriculées au RCS ; il est certifié conforme par le greffe du tribunal de commerce. Le Kbis est payant.",
+  q46:"✅ Depuis le 1er janvier 2023, le D1 n'existe plus. Le Répertoire des Métiers a été remplacé par le RNE. Il faut désormais utiliser un extrait d'immatriculation au RNE pour prouver l'immatriculation artisanale.",
+  q47:"✅ La liasse d'immatriculation est l'ensemble des documents déposés lors de la création au guichet unique. Elle constitue aussi la synthèse définitive de la formalité une fois validée. On la consulte via le Guichet Unique - accès professionnel INPI.",
+  q48:"✅ L'Attestation CE permet à une entreprise française de travailler dans les pays frontaliers (notamment au Luxembourg). Elle justifie les qualifications professionnelles acquises dans un pays de l'UE.",
+  q49:"✅ Le D2 prouvait la radiation d'une entreprise artisanale ; il était délivré par la CMA après cessation d'activité. Le D3 attestait du rattachement d'un gérant après cessation de ses fonctions. Le D4 = cessation de fonctions du conjoint collaborateur.",
+  q50:"✅ Pour retrouver le SIREN : pour une EI, chercher par nom et prénom du chef d'entreprise. Pour une société, demander la dénomination exacte. La recherche se fait sur data.inpi.fr ou le portail INPI professionnel.",
+  q51:"✅ La carte d'ambulant autorise un professionnel à exercer en dehors de la commune où est fixé son siège ou domicile professionnel, sur les lieux publics : marchés, foires, espaces en dehors de sa commune de domiciliation.",
+  q52:"✅ La carte d'ambulant est valable 4 ans, renouvelable, et coûte 30 € (payement au moment du dépôt du dossier).",
+  q53:"✅ En cas de double inscription CMA et RCS, la CMA est compétente pour délivrer la carte d'ambulant.",
+  q54:"✅ L'absence de carte d'ambulant est une infraction punie d'une amende pouvant aller jusqu'à 1 500 € (article R123-208 du Code de commerce).",
+  q55:"✅ Depuis mai 2022, la séparation du patrimoine personnel et professionnel est automatique pour toute nouvelle EI. Il n'y a plus besoin de DAP. L'EIRL a été supprimée pour les nouvelles créations.",
+  q56:"✅ Le tarif d'accompagnement CMA pour une immatriculation d'EI ou micro-entreprise est de 110 € TTC (hors redevance obligatoire). Pour une société, le tarif est de 150 € TTC.",
+  q57:"✅ Le PASS CMA LIBERTÉ inclut : conseiller dédié, prise en charge à 100% de 2 formalités/an (hors frais légaux), 1h de conseil/an, 1 formation à distance avec RAC offert + 25% de réduction sur les formations (hors réglementaires et parcours créateurs), réductions partenaires Club privilège.",
+  q58:"✅ Le PASS CMA LIBERTÉ est à 19,90 € HT/mois avec un engagement de 12 mois.",
+  q59:"✅ Les chefs-lieux pour les RDV distanciels sont : Lille (CP59 — uniquement EI dont micro, pas les sociétés), Beauvais (CP60), Urcel (CP02), Arras (CP62) et Boves (CP80).",
+  q60:"✅ Pour les entreprises non artisanales, le RDV doit être programmé dans les 7 jours à venir, jamais sous 24h ou 48h. Cela permet à nos experts de préparer efficacement le dossier avant la rencontre.",
+};
+const KO = {
+  q1:"❌ Le CFE est un guichet administratif unique créé pour centraliser les démarches de création, modification ou cessation d'activité et les transmettre à tous les organismes concernés (INSEE, impôts, URSSAF, greffe, etc.).",
+  q2:"❌ Avant 1981, les entrepreneurs devaient se rendre dans plusieurs administrations différentes. Le CFE a été créé en 1981 pour simplifier ces démarches.",
+  q3:"❌ C'est la loi PACTE (n° 2019-486 du 22 mai 2019) qui a prévu la dématérialisation des formalités via un guichet unique à partir du 1er janvier 2023.",
+  q4:"❌ Le guichet unique a remplacé 6 réseaux de CFE : CCI, CMA, Chambres d'agriculture, Greffiers des tribunaux de commerce, URSSAF et DGFIP.",
+  q5:"❌ Les chambres des notaires ne faisaient pas partie des 6 réseaux CFE. Les 6 réseaux étaient : CCI, CMA, Chambres d'agriculture, Greffiers des tribunaux de commerce, URSSAF et DGFIP.",
+  q6:"❌ Le CFE gère les 3 étapes : création (immatriculation), modification (changement d'adresse, activité, dirigeant) ET cessation (radiation).",
+  q7:"❌ Le guichet unique officiel est formalites.entreprises.gouv.fr — accessible 24h/24, il a remplacé les CFE depuis 2023.",
+  q8:"❌ Le chef d'entreprise peut se faire représenter par un délégataire (salarié via délégation) ou un mandataire (toute personne comme la CMA via contrat de mandat). Une copie de l'acte doit être transmise.",
+  q9:"❌ L'accès des agents CMA est strictement limité aux activités artisanales des Hauts-de-France. Exemple : un dossier parisien ou une activité purement commerciale ne peuvent pas être consultés par la CMA.",
+  q10:"❌ Pour une activité uniquement commerciale, le client doit être réorienté vers la CCI (Chambre de Commerce et d'Industrie) dont il dépend.",
+  q11:"❌ Il ne faut JAMAIS indiquer de délai de traitement. Le client doit suivre l'avancement de son dossier lui-même, quotidiennement, depuis son espace personnel sur le Guichet Unique.",
+  q12:"❌ Déclaration présente sur l'INPI depuis plus de 20 jours = notifier par mail le service clients du département concerné pour traitement urgent.",
+  q13:"❌ Les informations recueillies sur Salesforce lors d'un appel GU sont : nom et prénom, date de naissance, adresse postale et e-mail, numéro de téléphone.",
+  q14:"❌ Le RNE est géré par l'INPI (Institut National de la Propriété Industrielle).",
+  q15:"❌ Le RNE remplace depuis 2023 : le RNCS (Registre National du Commerce et des Sociétés), le Répertoire des Métiers (RM) et le Registre des Actifs Agricoles (RAA).",
+  q16:"❌ Le RNE concerne toutes les formes d'entreprises : artisans, commerçants, professions libérales, sociétés agricoles, grandes et petites entreprises.",
+  q17:"❌ Le RNE contient : dénomination, SIREN/SIRET, activité, adresse du siège, identité du dirigeant et statut juridique. Ces informations sont publiques.",
+  q18:"❌ Les associations sont déclarées auprès de la préfecture ou sous-préfecture, et enregistrées dans le RNA (Répertoire National des Associations).",
+  q19:"❌ Personne physique = individu, existence limitée à la vie humaine. Personne morale = entité abstraite à existence juridique propre, potentiellement illimitée, représentée par un dirigeant.",
+  q20:"❌ Depuis 2022, la séparation patrimoine perso/pro est automatique pour toute EI nouvelle. L'EIRL n'existe plus pour les nouvelles créations.",
+  q21:"❌ Dans une SARL, le dirigeant est le gérant. La SARL peut compter entre 2 associés minimum et 100 associés maximum.",
+  q22:"❌ Le Président d'une SAS/SASU est assimilé salarié (régime général classique). Il ne relève PAS du SSI, contrairement au gérant majoritaire de SARL.",
+  q23:"❌ Dans une SAS, le capital est divisé en actions. Dans une SARL, il est divisé en parts sociales.",
+  q24:"❌ EI → SARL = radiation de l'EI + immatriculation de la SARL (deux formalités distinctes). Le SIREN change obligatoirement car on passe d'une personne physique à une personne morale.",
+  q25:"❌ Les sociétés sont soumises à l'IS par défaut, avec option possible pour l'IR sous conditions.",
+  q26:"❌ SAS → SASU est une simple modification (pas de radiation). Le SIREN ne change donc pas.",
+  q27:"❌ SIRET = 14 chiffres = SIREN (9 chiffres) + NIC (5 chiffres, Numéro Interne de Classement).",
+  q28:"❌ C'est l'INSEE qui attribue le numéro SIREN lors de l'immatriculation via le guichet unique.",
+  q29:"❌ Pour une personne physique, le SIREN est à vie. Il ne change pas en cas de changement d'activité, fermeture ou réouverture.",
+  q30:"❌ EI → SAS = changement de SIREN obligatoire car on crée une nouvelle personne morale (entité juridique distincte). EI vers SAS = Siren différent.",
+  q31:"❌ Pour une personne morale, le SIREN est supprimé à la radiation. Une nouvelle société créée par les mêmes associés reçoit un nouveau SIREN.",
+  q32:"❌ SIREN = entreprise (9 chiffres, niveau national). SIRET = établissement (14 chiffres = SIREN + NIC).",
+  q33:"❌ Le code APE = 4 chiffres + 1 lettre (ex. 5610A), attribué par l'INSEE selon la nomenclature NAF.",
+  q34:"❌ C'est l'activité qui génère le chiffre d'affaires le plus important qui détermine le code APE.",
+  q35:"❌ Le code APE permet notamment de déterminer la convention collective applicable aux salariés.",
+  q36:"❌ Code APE (INSEE) = toutes entreprises. Code APRM (CMA) = entreprises artisanales uniquement, lié au Répertoire des Métiers (format : 4 chiffres + 2 lettres).",
+  q37:"❌ Le code APE n'a pas de valeur juridique directe mais influence plusieurs aspects administratifs (convention collective, marchés publics, assurances…).",
+  q38:"❌ Conditions du titre artisan : immatriculation au RNE + exercice d'une activité artisanale manuelle + diplôme (CAP/BEP) OU 3 ans d'expérience professionnelle.",
+  q39:"❌ Voie diplôme maître artisan = Brevet de Maîtrise (BM) dans le métier + 2 ans d'expérience.",
+  q40:"❌ Voie expérience maître artisan = artisan depuis au moins 10 ans + contribution au métier + avoir formé au moins 3 apprentis dont 2 ont eu leur diplôme.",
+  q41:"❌ Le RDV 'mon diagnostic projet' pour maître artisan coûte 132 € — pas de gratuité sur ce rendez-vous.",
+  q42:"❌ Pour le titre d'artisan d'art sans diplôme, il faut 3 années minimum d'expérience dans un métier d'art figurant sur la liste officielle.",
+  q43:"❌ L'artisanat comprend 56 activités en 4 familles : alimentation, bâtiment, fabrication (production) et services.",
+  q44:"❌ L'extrait RNE est une preuve officielle d'immatriculation : dénomination, SIREN/SIRET, adresse, code APE, identité du dirigeant, date d'immatriculation.",
+  q45:"❌ L'extrait RNE concerne toutes les entreprises. Le Kbis est spécifique aux entreprises commerciales immatriculées au RCS, certifié conforme par le greffe. Le Kbis est un service tarifé.",
+  q46:"❌ Le D1 n'existe plus depuis le 1er janvier 2023. Le Répertoire des Métiers a été remplacé par le RNE. Il faut utiliser un extrait d'immatriculation au RNE.",
+  q47:"❌ La liasse d'immatriculation = ensemble des documents déposés lors de la création au guichet unique + synthèse définitive de la formalité une fois validée.",
+  q48:"❌ L'Attestation CE permet à une entreprise française de travailler dans les pays frontaliers (notamment Luxembourg) en justifiant ses qualifications professionnelles acquises dans un pays de l'UE.",
+  q49:"❌ Le D2 prouvait la RADIATION d'une entreprise artisanale. Le D3 = cessation des fonctions d'un gérant. Le D4 = cessation des fonctions du conjoint collaborateur.",
+  q50:"❌ Pour retrouver un SIREN : EI → chercher par nom/prénom du chef d'entreprise. Société → demander la dénomination exacte. Recherche sur data.inpi.fr.",
+  q51:"❌ La carte d'ambulant autorise l'exercice EN DEHORS de la commune du siège/domicile professionnel, sur les marchés, foires et espaces publics.",
+  q52:"❌ La carte d'ambulant est valable 4 ans, renouvelable, et coûte 30 € (payable au dépôt du dossier).",
+  q53:"❌ En cas de double inscription CMA et RCS, c'est la CMA qui est compétente pour délivrer la carte d'ambulant.",
+  q54:"❌ L'amende maximale pour exercice sans carte d'ambulant est de 1 500 € (article R123-208 du Code de commerce).",
+  q55:"❌ Depuis mai 2022, la séparation du patrimoine est automatique pour toute nouvelle EI. La DAP et l'EIRL n'existent plus pour les nouvelles créations.",
+  q56:"❌ Immatriculation EI/Micro = 110 € TTC. Immatriculation Société = 150 € TTC. Les deux tarifs sont hors redevance obligatoire.",
+  q57:"❌ PASS CMA LIBERTÉ : conseiller dédié + 2 formalités/an à 100% + 1h conseil/an + 1 formation distance RAC offert + 25% réduction formations + réductions partenaires.",
+  q58:"❌ Le PASS CMA LIBERTÉ coûte 19,90 € HT/mois avec un engagement de 12 mois.",
+  q59:"❌ Les chefs-lieux pour RDV distanciels : CP59 → Lille (EI/Micro uniquement, pas sociétés), CP60 → Beauvais, CP02 → Urcel, CP62 → Arras, CP80 → Boves.",
+  q60:"❌ Pour les entreprises non artisanales : RDV dans les 7 jours à venir, jamais sous 24h ou 48h, pour permettre à nos experts de préparer le dossier.",
+};
+ 
+// ─── MAPPING ──────────────────────────────────────────────
+const Q2T = {
+  q1:'t1',q2:'t1',q3:'t1',q4:'t1',q5:'t1',q6:'t1',
+  q7:'t2',q8:'t2',q9:'t2',q10:'t2',q11:'t2',q12:'t2',q13:'t2',
+  q14:'t3',q15:'t3',q16:'t3',q17:'t3',q18:'t3',
+  q19:'t4',q20:'t4',q21:'t4',q22:'t4',q23:'t4',q24:'t4',q25:'t4',q26:'t4',
+  q27:'t5',q28:'t5',q29:'t5',q30:'t5',q31:'t5',q32:'t5',
+  q33:'t6',q34:'t6',q35:'t6',q36:'t6',q37:'t6',
+  q38:'t7',q39:'t7',q40:'t7',q41:'t7',q42:'t7',q43:'t7',
+  q44:'t8',q45:'t8',q46:'t8',q47:'t8',q48:'t8',q49:'t8',q50:'t8',
+  q51:'t9',q52:'t9',q53:'t9',q54:'t9',q55:'t9',
+  q56:'t10',q57:'t10',q58:'t10',q59:'t10',q60:'t10',
+};
+const T_MAX = {t1:6,t2:7,t3:5,t4:8,t5:6,t6:5,t7:6,t8:7,t9:5,t10:5};
+const TOTAL = 60;
+ 
+let scores = {t1:0,t2:0,t3:0,t4:0,t5:0,t6:0,t7:0,t8:0,t9:0,t10:0};
+let done = {};
+ 
+function ans(btn, qId, correct) {
+  if (done[qId]) return;
+  done[qId] = true;
+  const t = Q2T[qId];
+  const card = document.getElementById(qId);
+  const fb   = document.getElementById('fb-'+qId);
+  card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  if (correct) {
+    btn.classList.add('sel-correct');
+    card.classList.add('is-correct');
+    fb.className = 'feedback fb-correct show';
+    fb.textContent = OK[qId];
+    scores[t]++;
+  } else {
+    btn.classList.add('sel-wrong');
+    card.classList.add('is-wrong');
+    fb.className = 'feedback fb-wrong show';
+    fb.textContent = KO[qId];
+    card.querySelectorAll('.opt-btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(',true)'))
+        b.classList.add('show-correct');
+    });
+  }
+  updateScores();
+}
+ 
+function updateScores() {
+  let total = 0;
+  for (const t in scores) {
+    const s=scores[t], m=T_MAX[t];
+    const sv=document.getElementById('sv-'+t);
+    const sp=document.getElementById('sp-'+t);
+    if(sv) sv.textContent=s;
+    if(sp) sp.textContent=Math.round(s/m*100)+' %';
+    total+=s;
+  }
+  document.getElementById('gs-num').textContent=total;
+  const pct=Math.round(total/TOTAL*100);
+  document.getElementById('gs-bar').style.width=pct+'%';
+  document.getElementById('gs-pct').textContent=pct+' %';
+}
+ 
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'].indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+ 
+function resetAll() {
+  for(const t in scores) scores[t]=0;
+  Object.keys(done).forEach(k=>delete done[k]);
+  for(let i=1;i<=TOTAL;i++){
+    const card=document.getElementById('q'+i);
+    if(!card) continue;
+    card.classList.remove('is-correct','is-wrong');
+    card.querySelectorAll('.opt-btn').forEach(b=>{
+      b.disabled=false;
+      b.classList.remove('sel-correct','sel-wrong','show-correct');
+    });
+    const fb=document.getElementById('fb-q'+i);
+    if(fb){fb.className='feedback';fb.textContent='';}
+  }
+  updateScores();
+  showTab('t1');
+}
+</script>
+</body>
+</html>
